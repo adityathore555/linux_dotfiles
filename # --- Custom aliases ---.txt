@@ -1,0 +1,25 @@
+# --- Custom aliases ---
+alias ll='ls -lah'
+alias gs='git status'
+alias gc='git commit -m'
+alias update='sudo apt update && sudo apt upgrade -y'
+alias ports='sudo lsof -i -P -n | grep LISTEN'
+
+# --- Custom prompt (shows git branch) ---
+parse_git_branch() {
+    git branch 2>/dev/null | sed -n '/\* /s///p'
+}
+export PS1="\u@\h \[\033[32m\]\w\[\033[33m\]\$(parse_git_branch)\[\033[00m\] $ "
+
+# --- Useful functions ---
+mkcd() { mkdir -p "$1" && cd "$1"; }
+extract() {
+    if [ -f "$1" ]; then
+        case "$1" in
+            *.tar.gz) tar xzf "$1" ;;
+            *.zip) unzip "$1" ;;
+            *.tar) tar xf "$1" ;;
+            *) echo "Unknown format" ;;
+        esac
+    fi
+}
